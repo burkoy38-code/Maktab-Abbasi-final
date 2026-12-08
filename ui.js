@@ -855,7 +855,7 @@ function par_add(){
 async function init(){
   updateDate();
   try{ await loadDB(); }catch(e){ document.body.textContent='تعذر فتح قاعدة البيانات على هذا المتصفح. لا تستخدم وضع التصفح الخفي.'; return; }
-  renderDashboard();
+  await authGate();
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 }
 init();

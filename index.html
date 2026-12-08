@@ -133,14 +133,89 @@ td{padding:4px 5px;border-bottom:1px solid #f0f0f0;white-space:nowrap;}
 .period-tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;}
 .total-row{font-weight:bold;background:#f0f4f8;}
 small.hint{display:block;font-size:.6em;color:#888;margin-top:4px;}
+
+#authScreen{position:fixed;inset:0;z-index:9999;background:#141816;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;direction:rtl}
+#authScreen .au-card{background:#272b28;border:1px solid #c4a35a;border-radius:18px;padding:16px;width:100%;max-width:440px;margin:auto 0;color:#e9e6dd}
+#authScreen h1{font-size:1.1em;text-align:center;color:#c4a35a;margin:0 0 4px}
+#authScreen .au-sub{font-size:.7em;text-align:center;opacity:.7;margin-bottom:12px}
+#authScreen .au-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#authScreen .au-tabs button{padding:13px 6px;border-radius:10px;border:1px solid #3a403c;background:#2f3531;color:#e9e6dd;font-weight:bold;font-size:.85em;cursor:pointer}
+#authScreen .au-tabs button.on{background:#c4a35a;color:#1b1f1d;border-color:#c4a35a}
+#authScreen h3{color:#c4a35a;font-size:.8em;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid #3a403c}
+#authScreen label{display:block;font-size:.72em;margin:8px 0 4px}
+#authScreen input[type=text],#authScreen input[type=tel],#authScreen input[type=email],#authScreen input[type=password],#authScreen input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #3a403c;background:#1b1f1d;color:#e9e6dd;font-size:.85em}
+#authScreen input[readonly]{background:#111412;color:#c4a35a;font-weight:bold}
+#authScreen .au-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#authScreen .au-go{width:100%;margin-top:16px;padding:14px;border:none;border-radius:10px;background:#c4a35a;color:#1b1f1d;font-weight:bold;font-size:.9em;cursor:pointer}
+#authScreen .au-go:disabled{opacity:.4}
+#authScreen .au-link{background:none;border:none;color:#c4a35a;text-decoration:underline;margin-top:12px;font-size:.75em;cursor:pointer;width:100%}
+#authScreen .au-msg{display:none;margin-top:10px;padding:9px;border-radius:8px;background:#4a2424;color:#ffd5d5;font-size:.75em;font-weight:bold}
+#authScreen .au-msg.ok{background:#1f3a28;color:#cdeedb}
+#authScreen .au-code{font-family:monospace;direction:ltr;text-align:center;font-size:1.4em;letter-spacing:.08em;color:#c4a35a;background:#1b1f1d;border:1px dashed #c4a35a;border-radius:10px;padding:16px 6px;margin:12px 0;user-select:all}
+#authScreen .au-note{font-size:.72em;line-height:1.7;opacity:.85}
+.header .lockbtn{margin-top:4px;padding:3px 12px;border:1px solid rgba(255,255,255,.5);border-radius:12px;background:none;color:#fff;font-size:.65em;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="authScreen"><div class="au-card">
+  <h1>🏆 مكتب العباسي</h1><div class="au-sub">إدارة حسابات الذهب والمجوهرات</div>
+  <div class="au-tabs"><button id="au_tabLogin" onclick="au_pickTab('login')">تسجيل الدخول</button><button id="au_tabSignup" onclick="au_pickTab('signup')">اشتراك جديد</button></div>
 
-<div id="appRoot">
+  <div id="au_signup">
+    <h3>البيانات الشخصية</h3>
+    <label for="au_name">الاسم</label><input type="text" id="au_name" placeholder="الاسم الكامل" autocomplete="name" oninput="au_auto()">
+    <div class="au-row"><div><label for="au_age">العمر</label><input type="number" id="au_age" placeholder="العمر" inputmode="numeric"></div>
+    <div><label for="au_phone">رقم التلفون</label><input type="tel" id="au_phone" placeholder="رقم الهاتف" autocomplete="tel"></div></div>
+    <h3>مكان الإقامة والنشاط</h3>
+    <div class="au-row"><div><label for="au_country">الدولة</label><input type="text" id="au_country" placeholder="مثال: اليمن"></div>
+    <div><label for="au_city">المدينة</label><input type="text" id="au_city" placeholder="مثال: صنعاء"></div></div>
+    <div class="au-row"><div><label for="au_region">المنطقة</label><input type="text" id="au_region" placeholder="مثال: حدة"></div>
+    <div><label for="au_activity">طبيعة النشاط</label><input type="text" id="au_activity" placeholder="تجارة ذهب / موزع"></div></div>
+    <h3>بيانات الحساب والأمان</h3>
+    <label for="au_email">البريد الإلكتروني</label><input type="email" id="au_email" placeholder="example@mail.com" autocomplete="email" oninput="au_auto()">
+    <div class="au-row"><div><label for="au_user">اسم المستخدم (تلقائي)</label><input type="text" id="au_user" value="تلقائي" readonly></div>
+    <div><label for="au_stmt">اسم البيان (تلقائي)</label><input type="text" id="au_stmt" value="تلقائي" readonly></div></div>
+    <div class="au-row"><div><label for="au_pass">كلمة المرور</label><input type="password" id="au_pass" placeholder="8 خانات على الأقل" autocomplete="new-password"></div>
+    <div><label for="au_pass2">تأكيد كلمة المرور</label><input type="password" id="au_pass2" placeholder="تأكيد المرور" autocomplete="new-password"></div></div>
+    <div class="au-msg" id="au_m1"></div>
+    <button class="au-go" onclick="au_signup()">تسجيل الاشتراك</button>
+  </div>
+
+  <div id="au_login" style="display:none">
+    <label for="li_user">اسم المستخدم أو البريد أو الهاتف</label><input type="text" id="li_user" autocomplete="username" autocapitalize="off">
+    <label for="li_pass">كلمة المرور</label><input type="password" id="li_pass" autocomplete="current-password">
+    <div class="au-msg" id="au_m2"></div>
+    <button class="au-go" onclick="au_login()">دخول</button>
+    <button class="au-link" onclick="au_tab('forgot')">نسيت كلمة المرور؟</button>
+    <div id="au_resetBox" style="display:none;margin-top:14px;padding:10px;border:1px dashed #c4a35a;border-radius:10px"><p class="au-note" id="au_resetText"></p><button class="au-go" id="au_resetGo" style="display:none;background:#8a3b3b;color:#fff" onclick="au_doReset()">تنفيذ إعادة التعيين مع الاحتفاظ بالبيانات</button></div>
+  </div>
+
+  <div id="au_forgot" style="display:none">
+    <p class="au-note">أدخل رمز الاسترجاع الذي ظهر لك عند الاشتراك، ثم كلمة مرور جديدة.</p>
+    <label for="fg_code">رمز الاسترجاع</label><input type="text" id="fg_code" autocapitalize="characters" autocomplete="off" style="direction:ltr;text-align:left">
+    <label for="fg_pass">كلمة المرور الجديدة</label><input type="password" id="fg_pass" autocomplete="new-password">
+    <label for="fg_pass2">تأكيد كلمة المرور</label><input type="password" id="fg_pass2" autocomplete="new-password">
+    <div class="au-msg" id="au_m3"></div>
+    <button class="au-go" onclick="au_reset()">تغيير كلمة المرور</button>
+    <button class="au-link" onclick="au_tab('login')">رجوع</button>
+    <button class="au-link" onclick="au_requestReset()" style="color:#e0a0a0">فقدت الرمز أيضاً؟ إعادة تعيين الحساب مع الاحتفاظ بالبيانات (بعد 24 ساعة)</button>
+  </div>
+
+  <div id="au_code" style="display:none">
+    <h3 id="au_codeTitle">رمز استرجاع الحساب</h3>
+    <div class="au-code" id="au_codeText"></div>
+    <p class="au-note">اكتب هذا الرمز على ورقة واحفظها بعيداً عن الهاتف. لا يظهر مرة أخرى، وهو الطريقة الوحيدة لاسترجاع الدخول إن نسيت كلمة المرور. لا يمكن لأي شخص، ولا لي، استرجاعه لك.</p>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="au_codeOk" onchange="document.getElementById('au_codeBtn').disabled=!this.checked"> كتبت الرمز وحفظته</label>
+    <button class="au-go" id="au_codeBtn" onclick="au_codeDone()" disabled>متابعة</button>
+  </div>
+</div></div>
+
+
+<div id="appRoot" style="display:none">
 <div class="header">
   <h1>🏆 مكتب العباسي</h1>
   <div class="date" id="currentDate"></div>
+  <div class="date"><span id="userBar"></span> <button class="lockbtn" onclick="authLock()">🔒 قفل</button></div>
 </div>
 
 <div class="content" id="content">
@@ -915,6 +990,7 @@ small.hint{display:block;font-size:.6em;color:#888;margin-top:4px;}
 </div><!-- /appRoot -->
 
 <script src="engine.js"></script>
+<script src="auth.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

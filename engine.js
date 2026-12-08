@@ -387,6 +387,8 @@ const ROUTES={
   '/settings/rates':(D,b)=>{D.settings.rates={usd:num(b.usd,'سعر الدولار'),sar:num(b.sar,'سعر الريال السعودي')};addAudit(D,'update','الإعدادات',`الصرف: $=${b.usd} ر.س=${b.sar}`);},
   '/settings/gold-price':(D,b)=>{D.settings.goldPrice={buy21:money(b.buy21,'سعر الشراء',{zero:true}),sell21:money(b.sell21,'سعر البيع',{zero:true})};addAudit(D,'update','الإعدادات',`سعر 21: شراء ${b.buy21} بيع ${b.sell21}`);},
   '/settings/parties':(D,b)=>{D.settings.parties.push({type:pick(b.type,['عميل','بائع','موزع'],'النوع'),name:text(b.name,'الاسم',true),phone:text(b.phone)});addAudit(D,'create','الأطراف',b.name);},
+  '/log/reset':(D,b)=>{addAudit(D,'update','الدخول','إعادة تعيين حساب الدخول بعد فقدان كلمة المرور والرمز (البيانات محفوظة)');},
+  '/log/login':(D,b)=>{addAudit(D,'login','الدخول','تسجيل دخول: '+text(b.user));},
   '/log/export':(D,b)=>{if(b.backup)D.lastBackup=todayStr();addAudit(D,'export',b.module,b.details);}
 };
 
